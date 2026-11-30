@@ -1,0 +1,23 @@
+# Version updates: one grouped pull request a month for minor and patch updates; each major update on its own.
+# New releases wait 7 days before Dependabot proposes them, the same wait as min-release-age in .npmrc.
+# Security updates are not delayed. It only proposes: nothing is merged unless the owner merges it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+  # The actions in .github/workflows are pinned to a commit; this keeps those pins current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
